@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect } from 'react'
+import { useCallback, useState, useEffect, useRef} from 'react'
 import './App.css'
 
 function App() {
@@ -6,7 +6,8 @@ function App() {
   const [length, setLength] = useState(8);
   const [numberAllowed, setNumberAllowed] = useState(false);
   const [charAllowed, setCharAllowed] = useState(false);
-  const [copied, setCopied] = useState(false); // NEW: track popup
+  const [copied, setCopied] = useState(false);
+  const passwordReference = useRef(null);
 
   const generatePassword = useCallback(() => {
     let pass = "";
@@ -29,8 +30,10 @@ function App() {
 
   const copyPasswordToClipBoard = () => {
     window.navigator.clipboard.writeText(password);
+    passwordReference.current?.select();
     setCopied(true); // Show popup
     setTimeout(() => setCopied(false), 1500); // Hide after 1.5s
+    
   }
 
   return (
@@ -48,6 +51,7 @@ function App() {
                 readOnly
                 placeholder='Password'
                 value={password}
+                ref={passwordReference}
               />
 
               <button
